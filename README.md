@@ -50,3 +50,7 @@ Constructed in the Erdős–Arnault $(1, 5, 29)$ Carmichael family ($p_1 = 1 + t
    ```bash
    shasum -a 256 -c SHA256SUMS.txt
    ```
+
+## Live records
+
+- FactorDB: n (FF) https://factordb.com/index.php?id=1100000016707962383 ; p1 https://factordb.com/index.php?id=1100000016707952177 ; p2 https://factordb.com/index.php?id=1100000016707953718 ; p3 https://factordb.com/index.php?id=1100000016707954146 (all proven prime via the Primo certificates)

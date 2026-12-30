@@ -19,6 +19,6 @@ All three factors were proven prime using Andreas Enge's **CM 0.4.4** (`ecpp-mpi
 
 ### Full Archive & Certificates
 - GitHub / Zenodo archive (full decimal numbers, CM & Primo ECPP certificates, C source, standalone Python verifier, SHA-256 manifest): `https://github.com/thebasedcapital/spsp-k500-record`
-- FactorDB links: `[FactorDB IDs]`
+- FactorDB links: https://factordb.com/index.php?id=1100000016707962383 (n, FF); p1 https://factordb.com/index.php?id=1100000016707952177, p2 https://factordb.com/index.php?id=1100000016707953718, p3 https://factordb.com/index.php?id=1100000016707954146 (all P)
 
 Independent verification is very welcome!
