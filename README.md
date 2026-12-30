@@ -56,3 +56,5 @@ Constructed in the Erdős–Arnault $(1, 5, 29)$ Carmichael family ($p_1 = 1 + t
 - FactorDB: n (FF) https://factordb.com/index.php?id=1100000016707962383 ; p1 https://factordb.com/index.php?id=1100000016707952177 ; p2 https://factordb.com/index.php?id=1100000016707953718 ; p3 https://factordb.com/index.php?id=1100000016707954146 (all proven prime via the Primo certificates)
 
 - Zenodo DOI: https://doi.org/10.5281/zenodo.25775521 (record https://zenodo.org/records/25775521)
+
+- Formal proof (Lean, from first principles): https://github.com/thebasedcapital/spsp-k500-lean (v1.0.0 release: https://github.com/thebasedcapital/spsp-k500-lean/releases/tag/v1.0.0)
