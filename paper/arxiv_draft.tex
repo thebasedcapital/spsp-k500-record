@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+
+\title{A Certified Strong Carmichael Pseudoprime to the First 500 Prime Bases}
+\author{Bhavesh Bhatia\\ TBC Research\\ \texttt{bb@tbcresearch.org}}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and deterministically certify a $4{,}584$-digit ($15{,}227$-bit) $3$-prime Strong Carmichael Pseudoprime $n = p_1 p_2 p_3$ that passes the Miller--Rabin strong probable prime test for every prime base $q \le 3{,}571$ (the first $500$ primes) and hence for every integer base $2 \le a \le 3{,}580$, with first failing base $3{,}581$. This improves upon Yu.~F.~Boltnev's 2025 record of $352$ consecutive prime bases (through $2{,}377$, $3{,}055$ digits) by $148$ prime bases. All three prime factors ($1{,}528$, $1{,}528$, and $1{,}529$ decimal digits) are deterministically proven prime via FastECPP using \texttt{cm-0.4.4}, and all certificates and verification scripts are archived publicly.
+\end{abstract}
+
+\section{Introduction}
+An odd composite integer $n$ with $n - 1 = 2^s d$ ($d$ odd) is a \emph{strong pseudoprime} to base $a$ ($\operatorname{spsp}(a)$) if either $a^d \equiv 1 \pmod n$ or $a^{2^r d} \equiv -1 \pmod n$ for some $0 \le r < s$. While the smallest strong pseudoprime to the first $k$ prime bases ($\psi_k$, OEIS A014233) is known exactly only up to $k = 13$ \cite{SorensonWebster2015}, Arnault \cite{Arnault1995} introduced a constructive Chinese Remainder Theorem (CRT) method using $3$-prime Carmichael numbers $n = p_1 p_2 p_3$ to produce composites that fool Miller--Rabin for large initial blocks of prime bases, originally reaching $46$ prime bases (through $199$).
+
+In 2025, Boltnev \cite{Boltnev2025} constructed a $3{,}055$-digit strong Carmichael pseudoprime passing the first $350$ prime bases (through $2{,}357$), which also passes the next two primes ($352$ prime bases, through $2{,}377$; see also \cite{GranthamShallueWebster2026}). In this note, we extend this record to the first $500$ consecutive prime bases (through $3{,}571$) and all $3{,}579$ consecutive integer bases $2 \le a \le 3{,}580$, with complete deterministic ECPP primality certificates for all three prime factors.
+
+\section{Construction}
+We use the $3$-prime Carmichael family $(k_1, k_2, k_3) = (1, 5, 29)$:
+\[
+p_1 = 1 + t, \qquad p_2 = 1 + 5t, \qquad p_3 = 1 + 29t, \qquad n = p_1 p_2 p_3.
+\]
+\begin{proposition}
+Let $t \in \mathbb{Z}_{>0}$ satisfy $t \equiv 6 \pmod 8$, $t \equiv 0 \pmod 3$, $t \equiv 0 \pmod 5$, and $t \equiv 22 \pmod{29}$, and suppose $p_1, p_2, p_3$ are distinct primes. Then:
+\begin{enumerate}
+  \item $n = p_1 p_2 p_3$ is a Carmichael number (satisfies Korselt's criterion $(p_i - 1) \mid (n - 1)$ for $i = 1, 2, 3$).
+  \item $p_1 \equiv p_2 \equiv p_3 \equiv 7 \pmod 8$, so $v_2(n - 1) = 1$, $d = (n - 1)/2$ is odd, and $d / ((p_i - 1)/2)$ is an odd integer for each $i \in \{1, 2, 3\}$.
+  \item For any integer $a$ coprime to $n$, $n$ is a strong pseudoprime to base $a$ if and only if
+  \[
+  \left(\frac{a}{p_1}\right) = \left(\frac{a}{p_2}\right) = \left(\frac{a}{p_3}\right).
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Expanding $n - 1 = t(35 + 179t + 145t^2)$, divisibility by $p_1 - 1 = t$ is immediate. For $p_2 - 1 = 5t$, we require $5 \mid (35 + 179t + 145t^2)$, which holds since $5 \mid t$. For $p_3 - 1 = 29t$, we require $29 \mid (35 + 179t + 145t^2) \equiv 6 + 5t \pmod{29}$, which holds since $t \equiv 22 \pmod{29}$.
+
+Since $t \equiv 6 \pmod 8$, we have $p_1 \equiv 7$, $p_2 \equiv 31 \equiv 7$, and $p_3 \equiv 175 \equiv 7 \pmod 8$, hence $n \equiv 7^3 \equiv 7 \pmod 8$ and $v_2(n-1) = 1$. Writing $t = 2u$ with $u$ odd, we have $(p_i - 1)/2 = k_i u$ and $d = (n-1)/2 = u(35 + 179t + 145t^2)$. Since $35 + 179t + 145t^2$ is odd and $k_i \in \{1, 5, 29\}$ is odd, the quotient $d / ((p_i - 1)/2)$ is odd. By Euler's criterion, $a^d \equiv (a/p_i) \pmod{p_i}$ for each $i$. Thus $a^d \equiv \pm 1 \pmod n$ if and only if all three Legendre symbols agree.
+\end{proof}
+
+To enforce $(q/p_1) = (q/p_2) = (q/p_3) \in \{\pm 1\}$ for every odd prime $q \le p_{500} = 3{,}571$ ($q \notin \{3, 5, 29\}$), we choose a residue $r_q \pmod q$ such that $(1 + r_q)/q$, $(1 + 5r_q)/q$, and $(1 + 29r_q)/q$ share the same nonzero Legendre symbol, and combine all congruences via CRT to obtain $t = m M + t_0$ with
+\[
+M = 8 \prod_{3 \le q \le 3571} q \qquad (\log_2 M = 5{,}051\text{ bits, } 1{,}521\text{ decimal digits}).
+\]
+Note that for $q \in \{2, 3, 5, 29\}$, the fixed congruences force $p_i \equiv 7 \pmod 8$ (so $(2/p_i) = +1$), $p_i \equiv 1 \pmod 3$ (so $(3/p_i) = +1$), $p_i \equiv 1 \pmod 5$ (so $(5/p_i) = +1$), and $p_1 \equiv 23, p_2 \equiv 24, p_3 \equiv 1 \pmod{29}$ (all quadratic residues mod $29$, so $(29/p_i) = +1$). By complete multiplicativity of the Jacobi symbol, agreement on all primes $q \le 3{,}571$ automatically implies strong pseudoprimality for every integer base $2 \le a \le 3{,}580$.
+
+\section{Computation and Deterministic Certification}
+We implemented a $10$-thread C/GMP~6.3.0 segmented sieve (\texttt{spsp\_m4\_500.c}) with sieve bound $5 \times 10^7$ ($3{,}000{,}634$ primes) and $500{,}000$-candidate L2-resident blocks on a $10$-core Apple M4 Mac mini. Sieve precomputation took $1.08\text{ s}$, and the workers sustained $450$ modular exponentiations per second on $5{,}074$-bit candidates.
+
+At $m = 6{,}513{,}325$ ($1{,}125.88\text{ s}$ elapsed, after $\approx 500{,}000$ sieved $p_1$ tests, $4{,}479$ primes $p_1$, and $37$ simultaneous prime pairs $(p_1, p_2)$), Thread~9 found a triple $(p_1, p_2, p_3)$ passing $25$-round Miller--Rabin primality testing, Korselt's criterion, and direct modular exponentiation $\operatorname{spsp}(n, q)$ for all $500$ primes $2 \le q \le 3{,}571$, failing at $q = 3{,}581$.
+
+All three factors were then deterministically proven prime using FastECPP in Andreas Enge's \texttt{cm-0.4.4} (\texttt{ecpp-mpi} with FLINT~3.6.0, PARI~2.19.1, MPFR~4.2.2, MPC~1.4.1, and MPFRCX~0.6.3) across $10$ MPI ranks in $1{,}341\text{ s}$ total, and independently verified by \texttt{ecpp-check} and a standalone zero-dependency Python~3 verifier.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrc}
+\toprule
+Factor & Digits & Bits & ECPP Steps & $\max |D|$ & Prefix $\dots$ Suffix \\
+\midrule
+$p_1$ & 1,528 & 5,074 & 88 & 16,209,172 & \texttt{145270564830...587756593361511} \\
+$p_2$ & 1,528 & 5,076 & 97 & 16,105,640 & \texttt{726352824152...2938782966807551} \\
+$p_3$ & 1,529 & 5,078 & 90 & 16,525,652 & \texttt{421284638008...7044941207483791} \\
+$n = p_1 p_2 p_3$ & 4,584 & 15,227 & --- & --- & \texttt{444529797416...0211276512485751} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the certified $K = 500$ Strong Carmichael Pseudoprime ($m = 6{,}513{,}325$).}
+\end{table}
+
+\section{Data Availability}
+The full decimal values of $p_1, p_2, p_3, n$, both CM and Primo ECPP primality certificates, the C/GMP search source code, and the standalone Python verification script are archived at \texttt{https://github.com/thebasedcapital/spsp-k500-record}.
+
+\begin{thebibliography}{9}
+\bibitem{Arnault1995}
+F.~Arnault, \emph{Constructing Carmichael numbers which are strong pseudoprimes to several bases}, J.~Symbolic Comput.~\textbf{20} (1995), 151--161.
+\bibitem{Boltnev2025}
+Yu.~F.~Boltnev, \emph{Construction of strong Carmichael pseudoprimes passing the Miller--Rabin test for many first prime bases}, Prikl.~Diskr.~Mat. (2025), \url{https://www.mathnet.ru/eng/pdma727}.
+\bibitem{GranthamShallueWebster2026}
+J.~Grantham, A.~Shallue, and J.~Webster, \emph{Constructing large Euler pseudoprimes through Carmichael products}, arXiv:2611.33446 (2026).
+\bibitem{SorensonWebster2015}
+J.~P.~Sorenson and J.~Webster, \emph{Strong pseudoprimes to twelve prime bases}, Math.~Comp.~\textbf{86} (2017), 985--1003, arXiv:1509.00864.
+\end{thebibliography}
+
+\end{document}
