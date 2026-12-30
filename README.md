@@ -1,3 +1,6 @@
+> **Moved to [thebasedcapital/math/spsp-k500-record](https://github.com/thebasedcapital/math/tree/main/spsp-k500-record).**
+> This standalone repository is archived for historical links and citations. All active files, releases, and future math work live in [`thebasedcapital/math`](https://github.com/thebasedcapital/math).
+
 # A Certified Strong Carmichael Pseudoprime to the First 500 Prime Bases
 
 This archive contains a deterministically certified **4,584-digit (`15,227`-bit)** 3-prime Strong Carmichael Pseudoprime $n = p_1 p_2 p_3$ that passes the Miller–Rabin strong probable prime test for the **first 500 consecutive prime bases (`2` through `3,571`)** and **all 3,579 consecutive integer bases (`2` through `3,580`)**, first failing at base `3,581`.
